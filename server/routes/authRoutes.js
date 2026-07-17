@@ -18,26 +18,38 @@ const auth = require("../middleware/auth");
 
 const router = express.Router();
 
+// ===============================
 // Email Authentication
+// ===============================
 router.post("/register", registerUser);
 router.post("/login", loginUser);
 
-// Profile
+// ===============================
+// User Profile
+// ===============================
 router.get("/profile", auth, getProfile);
 router.put("/profile", auth, updateProfile);
 
-// Password
+// ===============================
+// Change Password
+// ===============================
 router.put("/change-password", auth, changePassword);
 
+// ===============================
 // Preferences
+// ===============================
 router.get("/preferences", auth, getPreferences);
 router.put("/preferences", auth, updatePreferences);
 
+// ===============================
 // Notifications
+// ===============================
 router.get("/notifications", auth, getNotifications);
 router.put("/notifications", auth, updateNotifications);
 
-// Google Login
+// ===============================
+// Google Authentication
+// ===============================
 router.get(
   "/google",
   passport.authenticate("google", {
@@ -48,19 +60,26 @@ router.get(
 router.get(
   "/google/callback",
   passport.authenticate("google", {
-    failureRedirect: "http://localhost:5173/login",
+    failureRedirect: `${process.env.CLIENT_URL}/login`,
     session: false,
   }),
   (req, res) => {
-    const token = jwt.sign(
-      { id: req.user._id },
-      process.env.JWT_SECRET,
-      { expiresIn: "1d" }
-    );
+    try {
+      const token = jwt.sign(
+        { id: req.user._id },
+        process.env.JWT_SECRET,
+        {
+          expiresIn: "1d",
+        }
+      );
 
-    res.redirect(
-      `http://localhost:5173/google-success?token=${token}`
-    );
+      res.redirect(
+        `${process.env.CLIENT_URL}/google-success?token=${token}`
+      );
+    } catch (err) {
+      console.error(err);
+      res.status(500).send("Internal Server Error");
+    }
   }
 );
 
