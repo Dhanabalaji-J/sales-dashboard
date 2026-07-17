@@ -1,0 +1,35 @@
+.monthly-card{
+    margin-top:30px;
+    border-radius:20px;
+    padding:30px;
+    transition:0.3s ease;
+}
+
+/* ===========================
+   Dark Theme
+=========================== */
+
+body[data-theme="dark"] .monthly-card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+body[data-theme="dark"] .monthly-card h2{
+    color:#ffffff;
+}
+
+/* ===========================
+   Light Theme
+=========================== */
+
+body[data-theme="light"] .monthly-card{
+    background:#ffffff;
+    border:1px solid #dbe4ee;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+body[data-theme="light"] .monthly-card h2{
+    color:#1f2937;
+}

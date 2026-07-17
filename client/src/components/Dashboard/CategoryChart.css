@@ -1,0 +1,36 @@
+.chart-card{
+    margin-top:30px;
+    padding:25px;
+    border-radius:18px;
+
+    transition:0.3s ease;
+}
+
+/* ===========================
+   Dark Theme
+=========================== */
+
+body[data-theme="dark"] .chart-card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+body[data-theme="dark"] .chart-card h2{
+    color:#ffffff;
+}
+
+/* ===========================
+   Light Theme
+=========================== */
+
+body[data-theme="light"] .chart-card{
+    background:#ffffff;
+    border:1px solid #dbe4ee;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+body[data-theme="light"] .chart-card h2{
+    color:#1f2937;
+}

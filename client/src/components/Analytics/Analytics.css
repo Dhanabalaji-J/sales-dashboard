@@ -1,0 +1,43 @@
+.top-products {
+  margin-top: 30px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.top-products h2 {
+  color: rgb(255, 255, 255);
+  margin-bottom: 20px;
+}
+
+.top-products table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.top-products th,
+.top-products td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.top-products th {
+  color: #28AFB0;
+}
+
+.top-products td {
+  color: white;
+}
+
+.analytics-section{
+    margin-top: 40px;
+}
+
+.summary-cards{
+    margin-bottom: 45px;
+}
+
+.top-products{
+    margin-top: 20px;
+}

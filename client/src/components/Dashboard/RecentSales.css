@@ -1,0 +1,74 @@
+.recent-sales{
+    margin-top:30px;
+    border-radius:20px;
+    padding:30px;
+    transition:0.3s ease;
+}
+
+/* ===========================
+   Dark Theme
+=========================== */
+
+body[data-theme="dark"] .recent-sales{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+body[data-theme="dark"] .recent-sales h2{
+    color:#ffffff;
+}
+
+body[data-theme="dark"] .recent-sales th{
+    color:#F4D35E;
+}
+
+body[data-theme="dark"] .recent-sales td{
+    color:#ffffff;
+}
+
+body[data-theme="dark"] .recent-sales tbody tr:hover{
+    background:rgba(255,255,255,.05);
+}
+
+/* ===========================
+   Light Theme
+=========================== */
+
+body[data-theme="light"] .recent-sales{
+    background:#ffffff;
+    border:1px solid #dbe4ee;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+body[data-theme="light"] .recent-sales h2{
+    color:#1f2937;
+}
+
+body[data-theme="light"] .recent-sales th{
+    color:#19647E;
+    border-bottom:1px solid #e2e8f0;
+}
+
+body[data-theme="light"] .recent-sales td{
+    color:#334155;
+    border-bottom:1px solid #f1f5f9;
+}
+
+body[data-theme="light"] .recent-sales tbody tr:hover{
+    background:#f8fafc;
+}
+
+/* Common Table */
+
+.recent-sales table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.recent-sales th,
+.recent-sales td{
+    padding:15px;
+    text-align:left;
+}

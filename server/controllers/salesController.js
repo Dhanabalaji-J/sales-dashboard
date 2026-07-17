@@ -1,0 +1,212 @@
+const Sale = require("../models/Sale");
+
+// ==========================
+// Create Sale
+// ==========================
+const createSale = async (req, res) => {
+  try {
+    const {
+      productName,
+      category,
+      region,
+      quantity,
+      price,
+      orderDate,
+    } = req.body;
+
+    if (
+      !productName ||
+      !category ||
+      !region ||
+      !quantity ||
+      !price
+    ) {
+      return res.status(400).json({
+        message: "Please fill all required fields",
+      });
+    }
+
+    const total = quantity * price;
+
+    const sale = await Sale.create({
+      user: req.user.id,
+      productName,
+      category,
+      region,
+      quantity,
+      price,
+      total,
+      orderDate,
+    });
+
+    res.status(201).json({
+      message: "Sale created successfully",
+      sale,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+// ==========================
+// Get All Sales
+// ==========================
+const getSales = async (req, res) => {
+  try {
+
+    const sales = await Sale.find({
+      user: req.user.id,
+    }).sort({
+      createdAt: -1,
+    });
+
+    res.status(200).json({
+      count: sales.length,
+      sales,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+// ==========================
+// Get Sale By ID
+// ==========================
+const getSaleById = async (req, res) => {
+  try {
+
+    const sale = await Sale.findOne({
+      _id: req.params.id,
+      user: req.user.id,
+    });
+
+    if (!sale) {
+      return res.status(404).json({
+        message: "Sale not found",
+      });
+    }
+
+    res.status(200).json(sale);
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+// ==========================
+// Update Sale
+// ==========================
+const updateSale = async (req, res) => {
+  try {
+
+    const {
+      productName,
+      category,
+      region,
+      quantity,
+      price,
+      orderDate,
+    } = req.body;
+
+    const sale = await Sale.findOne({
+      _id: req.params.id,
+      user: req.user.id,
+    });
+
+    if (!sale) {
+      return res.status(404).json({
+        message: "Sale not found",
+      });
+    }
+
+    sale.productName = productName;
+    sale.category = category;
+    sale.region = region;
+    sale.quantity = quantity;
+    sale.price = price;
+    sale.total = quantity * price;
+    sale.orderDate = orderDate;
+
+    await sale.save();
+
+    res.status(200).json({
+      message: "Sale updated successfully",
+      sale,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+// ==========================
+// Delete Sale
+// ==========================
+const deleteSale = async (req, res) => {
+  try {
+
+    const sale = await Sale.findOne({
+      _id: req.params.id,
+      user: req.user.id,
+    });
+
+    if (!sale) {
+      return res.status(404).json({
+        message: "Sale not found",
+      });
+    }
+
+    await sale.deleteOne();
+
+    res.status(200).json({
+      message: "Sale deleted successfully",
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+// ==========================
+// Recent Sales
+// ==========================
+const getRecentSales = async (req, res) => {
+  try {
+
+    const recentSales = await Sale.find({
+      user: req.user.id,
+    })
+      .sort({
+        createdAt: -1,
+      })
+      .limit(5);
+
+    res.status(200).json(recentSales);
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+module.exports = {
+  createSale,
+  getSales,
+  getSaleById,
+  updateSale,
+  deleteSale,
+  getRecentSales,
+};
