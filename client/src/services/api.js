@@ -1,9 +1,8 @@
 import axios from "axios";
 
 const API = axios.create({
-
-  baseURL: "http://localhost:5000/api",
-
+  baseURL: "https://sales-dashboard-mvpq.onrender.com/api",
+  withCredentials: true,
 });
 
 API.interceptors.request.use((config)=>{
