@@ -14,8 +14,11 @@ require("./config/passport")(passport);
 
 // Middlewares
 app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true
+    origin: [
+        "http://localhost:5173",
+        "https://sales-dashboard-chi-bay.vercel.app"
+    ],
+    credentials: true,
 }));
 
 app.use(express.json());
