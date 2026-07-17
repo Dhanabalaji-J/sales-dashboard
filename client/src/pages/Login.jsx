@@ -15,7 +15,7 @@ const Login = () => {
 
   const [loading, setLoading] = useState(false);
 
-  // ✅ Handle input changes
+  // Handle input changes
   const handleChange = (e) => {
     setFormData((prev) => ({
       ...prev,
@@ -23,7 +23,7 @@ const Login = () => {
     }));
   };
 
-  // ✅ Handle form submit
+  // Handle normal login
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -36,13 +36,15 @@ const Login = () => {
 
       navigate("/", { replace: true });
     } catch (err) {
-      alert(
-        err.response?.data?.message ||
-          "Invalid Email or Password"
-      );
+      alert(err.response?.data?.message || "Invalid Email or Password");
     } finally {
       setLoading(false);
     }
+  };
+
+  // Handle Google Login
+  const handleGoogleLogin = () => {
+    window.location.href = `${import.meta.env.VITE_API_URL}/auth/google`;
   };
 
   return (
@@ -80,12 +82,13 @@ const Login = () => {
           <span>OR</span>
         </div>
 
-        <a
-          href="http://localhost:5000/api/auth/google"
+        <button
+          type="button"
           className="google-btn"
+          onClick={handleGoogleLogin}
         >
           🌍 Continue with Google
-        </a>
+        </button>
 
         <p className="bottom-text">
           Don't have an account?{" "}
