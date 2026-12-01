@@ -14,27 +14,35 @@ const createSale = async (req, res) => {
       orderDate,
     } = req.body;
 
+    const parsedQuantity = Number(quantity);
+    const parsedPrice = Number(price);
+
     if (
-      !productName ||
-      !category ||
-      !region ||
-      !quantity ||
-      !price
+      typeof productName !== "string" ||
+      !productName.trim() ||
+      typeof category !== "string" ||
+      !category.trim() ||
+      typeof region !== "string" ||
+      !region.trim() ||
+      !Number.isFinite(parsedQuantity) ||
+      parsedQuantity < 1 ||
+      !Number.isFinite(parsedPrice) ||
+      parsedPrice < 0
     ) {
       return res.status(400).json({
-        message: "Please fill all required fields",
+        message: "Enter valid product details, a quantity of at least 1, and a non-negative price",
       });
     }
 
-    const total = quantity * price;
+    const total = parsedQuantity * parsedPrice;
 
     const sale = await Sale.create({
       user: req.user.id,
-      productName,
-      category,
-      region,
-      quantity,
-      price,
+      productName: productName.trim(),
+      category: category.trim(),
+      region: region.trim(),
+      quantity: parsedQuantity,
+      price: parsedPrice,
       total,
       orderDate,
     });
