@@ -124,6 +124,26 @@ const updateSale = async (req, res) => {
       orderDate,
     } = req.body;
 
+    const parsedQuantity = Number(quantity);
+    const parsedPrice = Number(price);
+
+    if (
+      typeof productName !== "string" ||
+      !productName.trim() ||
+      typeof category !== "string" ||
+      !category.trim() ||
+      typeof region !== "string" ||
+      !region.trim() ||
+      !Number.isFinite(parsedQuantity) ||
+      parsedQuantity < 1 ||
+      !Number.isFinite(parsedPrice) ||
+      parsedPrice < 0
+    ) {
+      return res.status(400).json({
+        message: "Enter valid product details, a quantity of at least 1, and a non-negative price",
+      });
+    }
+
     const sale = await Sale.findOne({
       _id: req.params.id,
       user: req.user.id,
@@ -135,12 +155,12 @@ const updateSale = async (req, res) => {
       });
     }
 
-    sale.productName = productName;
-    sale.category = category;
-    sale.region = region;
-    sale.quantity = quantity;
-    sale.price = price;
-    sale.total = quantity * price;
+    sale.productName = productName.trim();
+    sale.category = category.trim();
+    sale.region = region.trim();
+    sale.quantity = parsedQuantity;
+    sale.price = parsedPrice;
+    sale.total = parsedQuantity * parsedPrice;
     sale.orderDate = orderDate;
 
     await sale.save();
