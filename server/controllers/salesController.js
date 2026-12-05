@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const Sale = require("../models/Sale");
 
 // ==========================
@@ -87,6 +88,10 @@ const getSales = async (req, res) => {
 // Get Sale By ID
 // ==========================
 const getSaleById = async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({ message: "Invalid sale ID" });
+  }
+
   try {
 
     const sale = await Sale.findOne({
@@ -113,6 +118,10 @@ const getSaleById = async (req, res) => {
 // Update Sale
 // ==========================
 const updateSale = async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({ message: "Invalid sale ID" });
+  }
+
   try {
 
     const {
@@ -181,6 +190,10 @@ const updateSale = async (req, res) => {
 // Delete Sale
 // ==========================
 const deleteSale = async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({ message: "Invalid sale ID" });
+  }
+
   try {
 
     const sale = await Sale.findOne({
