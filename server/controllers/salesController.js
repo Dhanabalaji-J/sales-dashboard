@@ -5,6 +5,10 @@ const Sale = require("../models/Sale");
 // Create Sale
 // ==========================
 const createSale = async (req, res) => {
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    return res.status(400).json({ message: "A valid sale payload is required" });
+  }
+
   try {
     const {
       productName,
