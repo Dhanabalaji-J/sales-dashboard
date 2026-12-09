@@ -2,7 +2,6 @@ const express = require("express");
 const dotenv = require("dotenv");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const session = require("express-session");
 const passport = require("passport");
 const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
@@ -40,21 +39,7 @@ app.use(
 app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 
-app.use(
-  session({
-    secret: process.env.SESSION_SECRET || process.env.JWT_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      secure: process.env.NODE_ENV === "production",
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-      httpOnly: true,
-    },
-  })
-);
-
 app.use(passport.initialize());
-app.use(passport.session());
 
 // Health check: confirms whether the API process and MongoDB are available.
 app.get("/api/health", (req, res) => {
