@@ -65,6 +65,10 @@ const startServer = async () => {
       throw new Error("MONGO_URI is missing from the server environment.");
     }
 
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET is missing from the server environment.");
+    }
+
     await connectDB();
 
     app.listen(PORT, "0.0.0.0", () => {
