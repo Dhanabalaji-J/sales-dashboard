@@ -22,17 +22,18 @@ const passwordRegex =
 // ==========================
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, password } = req.body;
+    const normalizedEmail = String(req.body.email || "").trim().toLowerCase();
 
     // Required Fields
-    if (!name || !email || !password) {
+    if (!name || !normalizedEmail || !password) {
       return res.status(400).json({
         message: "All fields are required.",
       });
     }
 
     // Validate Email
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(normalizedEmail)) {
       return res.status(400).json({
         message: "Please enter a valid email address.",
       });
@@ -47,7 +48,7 @@ const registerUser = async (req, res) => {
     }
 
     // Check Existing User
-    const existingUser = await User.findOne({ email });
+    const existingUser = await User.findOne({ email: normalizedEmail });
 
     if (existingUser) {
       return res.status(400).json({
@@ -61,7 +62,7 @@ const registerUser = async (req, res) => {
     // Create User
     const user = await User.create({
       name,
-      email,
+      email: normalizedEmail,
       password: hashedPassword,
       provider: "local",
     });
@@ -88,24 +89,25 @@ const registerUser = async (req, res) => {
 const loginUser = async (req, res) => {
   try {
 
-    const { email, password } = req.body;
+    const { password } = req.body;
+    const normalizedEmail = String(req.body.email || "").trim().toLowerCase();
 
     // Validate
-    if (!email || !password) {
+    if (!normalizedEmail || !password) {
       return res.status(400).json({
         message: "Email and Password are required.",
       });
     }
 
     // Validate Email Format
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(normalizedEmail)) {
       return res.status(400).json({
         message: "Please enter a valid email address.",
       });
     }
 
     // Find User
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: normalizedEmail });
 
     if (!user) {
       return res.status(400).json({
@@ -319,22 +321,23 @@ const getProfile = async (req, res) => {
 // ==========================
 const updateProfile = async (req, res) => {
   try {
-    const { name, email } = req.body;
+    const { name } = req.body;
+    const normalizedEmail = String(req.body.email || "").trim().toLowerCase();
 
-    if (!name || !email) {
+    if (!name || !normalizedEmail) {
       return res.status(400).json({
         message: "Name and email are required.",
       });
     }
 
-    if (!emailRegex.test(email)) {
+    if (!emailRegex.test(normalizedEmail)) {
       return res.status(400).json({
         message: "Please enter a valid email address.",
       });
     }
 
     const existingUser = await User.findOne({
-      email,
+      email: normalizedEmail,
       _id: { $ne: req.user.id },
     });
 
@@ -353,7 +356,7 @@ const updateProfile = async (req, res) => {
     }
 
     user.name = name;
-    user.email = email;
+    user.email = normalizedEmail;
 
     await user.save();
 
