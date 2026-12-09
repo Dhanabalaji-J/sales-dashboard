@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import API from "../services/api";
 import { useAuth } from "../context/AuthContext";
+import API from "../services/api";
 
 const GoogleSuccess = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const { login } = useAuth();
-  const [message, setMessage] = useState("Completing Google sign-in...");
+  const [searchParams] = useSearchParams();
+  const [message, setMessage] = useState("Signing you in...");
 
   useEffect(() => {
-    let cancelled = false;
+    let active = true;
 
     const completeGoogleLogin = async () => {
       const token = searchParams.get("token");
@@ -21,42 +21,41 @@ const GoogleSuccess = () => {
       }
 
       try {
-        const response = await API.get("/auth/profile", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        // Store the token before requesting the authenticated profile.
+        login(token);
 
-        if (cancelled) return;
+        const response = await API.get("/auth/profile");
 
-        const profile = response.data;
+        if (!active) return;
+
         login(token, {
-          id: profile._id || profile.id,
-          name: profile.name,
-          email: profile.email,
-          provider: profile.provider,
+          id: response.data._id,
+          name: response.data.name,
+          email: response.data.email,
+          provider: response.data.provider,
         });
 
+        // Remove the token from the visible URL after successful login.
         navigate("/", { replace: true });
       } catch (error) {
-        console.error("Google sign-in could not load the user profile:", error);
-        if (!cancelled) {
-          setMessage("Google sign-in could not be completed. Please try again.");
-          localStorage.removeItem("token");
-          localStorage.removeItem("user");
-          window.setTimeout(() => navigate("/login", { replace: true }), 1800);
-        }
+        console.error("Google login could not be completed:", error);
+        if (!active) return;
+
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setMessage("Google sign-in failed. Please try again.");
+        navigate("/login", { replace: true });
       }
     };
 
     completeGoogleLogin();
 
     return () => {
-      cancelled = true;
+      active = false;
     };
   }, [login, navigate, searchParams]);
 
-  return <main className="auth-container"><div className="auth-card"><h2>{message}</h2></div></main>;
+  return <h2>{message}</h2>;
 };
 
 export default GoogleSuccess;
