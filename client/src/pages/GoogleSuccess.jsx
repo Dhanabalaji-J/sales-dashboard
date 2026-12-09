@@ -1,39 +1,62 @@
-import { useEffect } from "react";
-import {
-  useNavigate,
-  useSearchParams,
-} from "react-router-dom";
-
+import { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import API from "../services/api";
 import { useAuth } from "../context/AuthContext";
 
 const GoogleSuccess = () => {
-
   const navigate = useNavigate();
-
-  const { login } = useAuth();
-
   const [searchParams] = useSearchParams();
+  const { login } = useAuth();
+  const [message, setMessage] = useState("Completing Google sign-in...");
 
   useEffect(() => {
+    let cancelled = false;
 
-    const token = searchParams.get("token");
+    const completeGoogleLogin = async () => {
+      const token = searchParams.get("token");
 
-    if (token) {
+      if (!token) {
+        navigate("/login", { replace: true });
+        return;
+      }
 
-      login(token);
+      try {
+        const response = await API.get("/auth/profile", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
-      navigate("/");
+        if (cancelled) return;
 
-    } else {
+        const profile = response.data;
+        login(token, {
+          id: profile._id || profile.id,
+          name: profile.name,
+          email: profile.email,
+          provider: profile.provider,
+        });
 
-      navigate("/login");
+        navigate("/", { replace: true });
+      } catch (error) {
+        console.error("Google sign-in could not load the user profile:", error);
+        if (!cancelled) {
+          setMessage("Google sign-in could not be completed. Please try again.");
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          window.setTimeout(() => navigate("/login", { replace: true }), 1800);
+        }
+      }
+    };
 
-    }
+    completeGoogleLogin();
 
-  }, []);
+    return () => {
+      cancelled = true;
+    };
+  }, [login, navigate, searchParams]);
 
-  return <h2>Signing you in...</h2>;
-
+  return <main className="auth-container"><div className="auth-card"><h2>{message}</h2></div></main>;
 };
 
 export default GoogleSuccess;
