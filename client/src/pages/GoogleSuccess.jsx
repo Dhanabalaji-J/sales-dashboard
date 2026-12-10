@@ -1,39 +1,61 @@
-import { useEffect } from "react";
-import {
-  useNavigate,
-  useSearchParams,
-} from "react-router-dom";
-
+import { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import API from "../services/api";
 
 const GoogleSuccess = () => {
-
   const navigate = useNavigate();
-
   const { login } = useAuth();
-
   const [searchParams] = useSearchParams();
+  const [message, setMessage] = useState("Signing you in...");
 
   useEffect(() => {
+    let active = true;
 
-    const token = searchParams.get("token");
+    const completeGoogleLogin = async () => {
+      const token = searchParams.get("token");
 
-    if (token) {
+      if (!token) {
+        navigate("/login", { replace: true });
+        return;
+      }
 
-      login(token);
+      try {
+        // Store the token before requesting the authenticated profile.
+        login(token);
 
-      navigate("/");
+        const response = await API.get("/auth/profile");
 
-    } else {
+        if (!active) return;
 
-      navigate("/login");
+        login(token, {
+          id: response.data._id,
+          name: response.data.name,
+          email: response.data.email,
+          provider: response.data.provider,
+        });
 
-    }
+        // Remove the token from the visible URL after successful login.
+        navigate("/", { replace: true });
+      } catch (error) {
+        console.error("Google login could not be completed:", error);
+        if (!active) return;
 
-  }, []);
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setMessage("Google sign-in failed. Please try again.");
+        navigate("/login", { replace: true });
+      }
+    };
 
-  return <h2>Signing you in...</h2>;
+    completeGoogleLogin();
 
+    return () => {
+      active = false;
+    };
+  }, [login, navigate, searchParams]);
+
+  return <h2>{message}</h2>;
 };
 
 export default GoogleSuccess;

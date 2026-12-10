@@ -16,6 +16,8 @@ const {
 
 const auth = require("../middleware/auth");
 
+const CLIENT_URL = process.env.CLIENT_URL || "https://sales-dashboard-chi-bay.vercel.app";
+
 const router = express.Router();
 
 // ===============================
@@ -60,7 +62,7 @@ router.get(
 router.get(
   "/google/callback",
   passport.authenticate("google", {
-    failureRedirect: `${process.env.CLIENT_URL}/login`,
+    failureRedirect: `${CLIENT_URL}/login`,
     session: false,
   }),
   (req, res) => {
@@ -74,7 +76,7 @@ router.get(
       );
 
       res.redirect(
-        `${process.env.CLIENT_URL}/google-success?token=${token}`
+        `${CLIENT_URL}/google-success?token=${token}`
       );
     } catch (err) {
       console.error(err);
