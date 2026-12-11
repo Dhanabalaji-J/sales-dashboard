@@ -25,10 +25,9 @@ const Sidebar = () => {
 
   return (
     <aside className="sidebar">
-      <h2 className="logo">SalesDash</h2>
+      <h2 className="logo">SalesDashboard</h2>
 
       <ul className="menu">
-        {/* Dashboard */}
         <li>
           <NavLink
             to="/"
@@ -42,7 +41,6 @@ const Sidebar = () => {
           </NavLink>
         </li>
 
-        {/* Sales */}
         <li>
           <NavLink
             to="/sales"
@@ -55,7 +53,6 @@ const Sidebar = () => {
           </NavLink>
         </li>
 
-        {/* Analytics */}
         <li>
           <NavLink
             to="/analytics"
@@ -68,7 +65,6 @@ const Sidebar = () => {
           </NavLink>
         </li>
 
-        {/* Settings */}
         <li>
           <NavLink
             to="/settings"
@@ -82,10 +78,7 @@ const Sidebar = () => {
         </li>
       </ul>
 
-      <button
-        className="logout-btn"
-        onClick={handleLogout}
-      >
+      <button className="logout-btn" onClick={handleLogout}>
         <FaSignOutAlt />
         <span>{t("logout")}</span>
       </button>
