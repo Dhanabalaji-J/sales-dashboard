@@ -1,16 +1,8 @@
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-
-import {
-  FaChartLine,
-  FaShoppingCart,
-  FaCog,
-  FaSignOutAlt,
-} from "react-icons/fa";
-
+import { FaChartLine, FaShoppingCart, FaCog, FaSignOutAlt } from "react-icons/fa";
 import { AiOutlinePieChart } from "react-icons/ai";
-
 import { useAuth } from "../../context/AuthContext";
 
 const Sidebar = () => {
@@ -23,59 +15,32 @@ const Sidebar = () => {
     navigate("/login");
   };
 
+  const links = [
+    { to: "/", label: t("dashboard"), icon: <FaChartLine />, end: true },
+    { to: "/sales", label: t("sales"), icon: <FaShoppingCart /> },
+    { to: "/analytics", label: t("analytics"), icon: <AiOutlinePieChart /> },
+    { to: "/settings", label: t("settings"), icon: <FaCog /> },
+  ];
+
   return (
     <aside className="sidebar">
-      <h2 className="logo">SalesDashboard</h2>
+      <div className="logo">
+        <span className="logo-mark">SD</span>
+        <span className="logo-copy">
+          <span>SalesDashboard</span>
+          <small>INSIGHTS · PERFORMANCE</small>
+        </span>
+      </div>
 
       <ul className="menu">
-        <li>
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              isActive ? "menu-link active" : "menu-link"
-            }
-          >
-            <FaChartLine />
-            <span>{t("dashboard")}</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink
-            to="/sales"
-            className={({ isActive }) =>
-              isActive ? "menu-link active" : "menu-link"
-            }
-          >
-            <FaShoppingCart />
-            <span>{t("sales")}</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink
-            to="/analytics"
-            className={({ isActive }) =>
-              isActive ? "menu-link active" : "menu-link"
-            }
-          >
-            <AiOutlinePieChart />
-            <span>{t("analytics")}</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink
-            to="/settings"
-            className={({ isActive }) =>
-              isActive ? "menu-link active" : "menu-link"
-            }
-          >
-            <FaCog />
-            <span>{t("settings")}</span>
-          </NavLink>
-        </li>
+        {links.map(({ to, label, icon, end }) => (
+          <li key={to}>
+            <NavLink to={to} end={end} className={({ isActive }) => isActive ? "menu-link active" : "menu-link"}>
+              {icon}
+              <span>{label}</span>
+            </NavLink>
+          </li>
+        ))}
       </ul>
 
       <button className="logout-btn" onClick={handleLogout}>
