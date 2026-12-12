@@ -51,7 +51,7 @@ const Login = () => {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h1>SalesDash</h1>
+        <h1>SalesDashboard</h1>
 
         <p>Welcome Back 👋</p>
 
