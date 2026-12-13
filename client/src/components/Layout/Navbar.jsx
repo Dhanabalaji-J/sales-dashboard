@@ -21,20 +21,24 @@ const Navbar = () => {
       </div>
 
       <div className="navbar-right">
-        <div className="search-box">
-          <FaSearch />
-
+        <label className="search-box">
+          <FaSearch aria-hidden="true" />
           <input
-            type="text"
+            type="search"
             placeholder={t("search")}
+            aria-label={t("search")}
           />
-        </div>
+        </label>
 
-        <FaUserCircle
-          className="profile"
+        <button
+          className="profile-action"
+          type="button"
           onClick={() => navigate("/profile")}
+          aria-label={t("myProfile")}
           title={t("myProfile")}
-        />
+        >
+          <FaUserCircle aria-hidden="true" />
+        </button>
       </div>
     </header>
   );
