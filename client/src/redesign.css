@@ -537,3 +537,41 @@ body, #root { font-family: 'DM Sans', sans-serif !important; }
   .navbar h2 { max-width: 118px; }
   .content { padding-inline: 11px; }
 }
+
+
+/* Keep Edit Profile modal actions level and equal-sized */
+.edit-modal .modal-buttons {
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  gap: 14px !important;
+  width: 100%;
+}
+.edit-modal .modal-buttons > button {
+  display: inline-flex !important;
+  flex: 1 1 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  transform: none !important;
+}
+.edit-modal .modal-buttons > button:hover:not(:disabled),
+.edit-modal .modal-buttons > button:focus-visible {
+  transform: none !important;
+}
+@media (max-width: 480px) {
+  .edit-modal .modal-buttons { gap: 10px !important; }
+  .edit-modal .modal-buttons > button {
+    min-width: 0 !important;
+    padding-inline: 8px !important;
+    font-size: 11px !important;
+  }
+}
