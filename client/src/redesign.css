@@ -575,3 +575,244 @@ body, #root { font-family: 'DM Sans', sans-serif !important; }
     font-size: 11px !important;
   }
 }
+
+
+/* Day 3 — profile editor: consistent form rhythm */
+.profile-page { padding: 34px 24px !important; }
+.edit-modal {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+.edit-modal .modal-title {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 54px;
+  margin: 0 0 26px !important;
+}
+.edit-modal .modal-title span {
+  font-size: clamp(22px, 3vw, 27px) !important;
+  line-height: 1.2 !important;
+}
+.edit-modal .form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 0 0 18px !important;
+}
+.edit-modal .form-group label {
+  display: block !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+.edit-modal .form-group input {
+  display: block !important;
+  width: 100% !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  margin: 0 !important;
+  line-height: normal !important;
+}
+.edit-modal .modal-buttons { margin-top: 8px !important; }
+
+
+/* Day 3 — profile form controls: clear focus and disabled states */
+.edit-modal .form-group input:hover { border-color: rgba(167,183,218,.28) !important; }
+.edit-modal .form-group input:focus {
+  border-color: rgba(139,124,255,.82) !important;
+  box-shadow: 0 0 0 3px rgba(139,124,255,.13) !important;
+  outline: none !important;
+}
+.edit-modal .modal-buttons button:disabled {
+  cursor: wait !important;
+  opacity: .65 !important;
+  box-shadow: none !important;
+}
+@media (max-width: 560px) {
+  .edit-modal { padding: 22px !important; }
+  .edit-modal .modal-title { margin-bottom: 22px !important; }
+  .edit-modal .title-icon { width: 42px !important; height: 42px !important; }
+  .edit-modal .modal-title span { font-size: 22px !important; }
+}
+
+
+/* Day 4 — sales workspace hierarchy and table readability */
+.sales-header {
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 14px !important;
+  margin-bottom: 18px !important;
+}
+.sales-header h1 { margin: 0 !important; line-height: 1.2; }
+.sales-header .add-btn { min-height: 44px !important; white-space: nowrap; }
+.content > .search-box {
+  width: min(100%, 440px);
+  margin: 0 0 18px !important;
+}
+.content > .search-box input {
+  width: 100% !important;
+  height: 46px !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--border) !important;
+  background: #121d31 !important;
+  border-radius: 11px !important;
+  font-size: 13px !important;
+}
+.sales-table {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 7px 14px !important;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg,rgba(25,37,61,.96),rgba(17,26,44,.98));
+  box-shadow: var(--shadow);
+}
+.sales-table table { min-width: 720px; }
+.sales-table th { padding: 15px 13px !important; white-space: nowrap; }
+.sales-table td { padding: 14px 13px !important; white-space: nowrap; }
+.sales-table tbody tr:last-child td { border-bottom: 0; }
+.sales-table td button {
+  min-height: 32px;
+  padding: 0 11px !important;
+  margin: 0 5px 0 0 !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  font-weight: 700;
+}
+.sales-table td .edit-btn { background: rgba(139,124,255,.17) !important; color: #c4bbff !important; border: 1px solid rgba(139,124,255,.22) !important; }
+.sales-table td .delete-btn { background: rgba(236,91,120,.12) !important; color: #ff9baa !important; border: 1px solid rgba(236,91,120,.2) !important; }
+
+
+/* Day 4 — table pagination and compact-screen behavior */
+.content > .pagination {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap;
+  gap: 10px !important;
+  margin: 16px 2px 0 !important;
+  color: #aab7d0 !important;
+  font-size: 12px !important;
+}
+.content > .pagination button {
+  min-width: 84px;
+  min-height: 36px;
+  padding: 0 13px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: #1a2740 !important;
+  color: #e7edfb !important;
+  font-size: 11px !important;
+}
+.content > .pagination button:disabled { opacity: .38 !important; }
+@media (max-width: 700px) {
+  .sales-header { align-items: stretch !important; }
+  .sales-header .add-btn { width: 100%; }
+  .content > .search-box { width: 100%; }
+  .sales-table { padding: 4px 8px !important; }
+  .content > .pagination { justify-content: center !important; }
+}
+
+
+/* Day 5 — dashboard overview and chart-card consistency */
+.dashboard-page { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.dashboard-page .page-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 2px;
+}
+.dashboard-page .page-intro-copy { min-width: 0; }
+.dashboard-page .page-eyebrow {
+  margin: 0 0 7px !important;
+  color: #a99dff !important;
+  font-size: 10px !important;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+.dashboard-page .page-intro h1 {
+  margin: 0 0 7px !important;
+  font-size: clamp(24px,2.3vw,31px) !important;
+  line-height: 1.18;
+}
+.dashboard-page .page-intro-copy > p:last-child {
+  margin: 0 !important;
+  color: #98a6c2 !important;
+  font-size: 12px !important;
+}
+.dashboard-page .page-intro-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  color: #b7c5dc;
+  background: rgba(54,214,195,.07);
+  border: 1px solid rgba(54,214,195,.15);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.dashboard-page .page-intro-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #36d6c3;
+  box-shadow: 0 0 0 4px rgba(54,214,195,.1);
+}
+.dashboard-page .summary-grid { margin-top: 0 !important; gap: 16px !important; }
+.dashboard-page .summary-card { min-height: 145px; }
+.dashboard-page .charts-row { margin-top: 0 !important; gap: 16px !important; }
+.dashboard-page .chart-card,
+.dashboard-page .region-card,
+.dashboard-page .monthly-card,
+.dashboard-page .recent-sales {
+  min-width: 0;
+  margin-top: 0 !important;
+  padding: 21px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg,rgba(25,37,61,.96),rgba(17,26,44,.98)) !important;
+  box-shadow: var(--shadow) !important;
+}
+.dashboard-page .chart-card h2,
+.dashboard-page .region-card h2,
+.dashboard-page .monthly-card h2,
+.dashboard-page .recent-sales h2 {
+  margin: 0 0 17px !important;
+  color: #edf2ff !important;
+  font-size: 14px !important;
+  font-weight: 700;
+}
+.dashboard-page .recent-sales { overflow-x: auto; }
+.dashboard-page .recent-sales table { min-width: 610px; }
+.dashboard-page .recent-sales th { white-space: nowrap; }
+
+
+/* Day 5 — chart/table responsive stacking and reduced motion */
+@media (max-width: 900px) {
+  .dashboard-page .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .dashboard-page .charts-row { grid-template-columns: minmax(0,1fr) !important; }
+  .dashboard-page .page-intro { align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .dashboard-page { gap: 15px; }
+  .dashboard-page .page-intro { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .dashboard-page .summary-grid { grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+  .dashboard-page .summary-card { min-height: 0; padding: 18px !important; }
+  .dashboard-page .chart-card,
+  .dashboard-page .region-card,
+  .dashboard-page .monthly-card,
+  .dashboard-page .recent-sales { padding: 16px !important; }
+  .dashboard-page .recent-sales table { min-width: 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page *, .sales-table *, .edit-modal * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
