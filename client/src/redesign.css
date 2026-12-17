@@ -682,3 +682,34 @@ body, #root { font-family: 'DM Sans', sans-serif !important; }
 }
 .sales-table td .edit-btn { background: rgba(139,124,255,.17) !important; color: #c4bbff !important; border: 1px solid rgba(139,124,255,.22) !important; }
 .sales-table td .delete-btn { background: rgba(236,91,120,.12) !important; color: #ff9baa !important; border: 1px solid rgba(236,91,120,.2) !important; }
+
+
+/* Day 4 — table pagination and compact-screen behavior */
+.content > .pagination {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap;
+  gap: 10px !important;
+  margin: 16px 2px 0 !important;
+  color: #aab7d0 !important;
+  font-size: 12px !important;
+}
+.content > .pagination button {
+  min-width: 84px;
+  min-height: 36px;
+  padding: 0 13px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: #1a2740 !important;
+  color: #e7edfb !important;
+  font-size: 11px !important;
+}
+.content > .pagination button:disabled { opacity: .38 !important; }
+@media (max-width: 700px) {
+  .sales-header { align-items: stretch !important; }
+  .sales-header .add-btn { width: 100%; }
+  .content > .search-box { width: 100%; }
+  .sales-table { padding: 4px 8px !important; }
+  .content > .pagination { justify-content: center !important; }
+}
