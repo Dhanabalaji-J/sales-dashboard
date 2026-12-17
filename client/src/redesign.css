@@ -575,3 +575,42 @@ body, #root { font-family: 'DM Sans', sans-serif !important; }
     font-size: 11px !important;
   }
 }
+
+
+/* Day 3 — profile editor: consistent form rhythm */
+.profile-page { padding: 34px 24px !important; }
+.edit-modal {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+.edit-modal .modal-title {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 54px;
+  margin: 0 0 26px !important;
+}
+.edit-modal .modal-title span {
+  font-size: clamp(22px, 3vw, 27px) !important;
+  line-height: 1.2 !important;
+}
+.edit-modal .form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 0 0 18px !important;
+}
+.edit-modal .form-group label {
+  display: block !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+.edit-modal .form-group input {
+  display: block !important;
+  width: 100% !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  margin: 0 !important;
+  line-height: normal !important;
+}
+.edit-modal .modal-buttons { margin-top: 8px !important; }
