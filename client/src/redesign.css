@@ -614,3 +614,23 @@ body, #root { font-family: 'DM Sans', sans-serif !important; }
   line-height: normal !important;
 }
 .edit-modal .modal-buttons { margin-top: 8px !important; }
+
+
+/* Day 3 — profile form controls: clear focus and disabled states */
+.edit-modal .form-group input:hover { border-color: rgba(167,183,218,.28) !important; }
+.edit-modal .form-group input:focus {
+  border-color: rgba(139,124,255,.82) !important;
+  box-shadow: 0 0 0 3px rgba(139,124,255,.13) !important;
+  outline: none !important;
+}
+.edit-modal .modal-buttons button:disabled {
+  cursor: wait !important;
+  opacity: .65 !important;
+  box-shadow: none !important;
+}
+@media (max-width: 560px) {
+  .edit-modal { padding: 22px !important; }
+  .edit-modal .modal-title { margin-bottom: 22px !important; }
+  .edit-modal .title-icon { width: 42px !important; height: 42px !important; }
+  .edit-modal .modal-title span { font-size: 22px !important; }
+}
