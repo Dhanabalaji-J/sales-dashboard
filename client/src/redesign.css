@@ -634,3 +634,51 @@ body, #root { font-family: 'DM Sans', sans-serif !important; }
   .edit-modal .title-icon { width: 42px !important; height: 42px !important; }
   .edit-modal .modal-title span { font-size: 22px !important; }
 }
+
+
+/* Day 4 — sales workspace hierarchy and table readability */
+.sales-header {
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 14px !important;
+  margin-bottom: 18px !important;
+}
+.sales-header h1 { margin: 0 !important; line-height: 1.2; }
+.sales-header .add-btn { min-height: 44px !important; white-space: nowrap; }
+.content > .search-box {
+  width: min(100%, 440px);
+  margin: 0 0 18px !important;
+}
+.content > .search-box input {
+  width: 100% !important;
+  height: 46px !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--border) !important;
+  background: #121d31 !important;
+  border-radius: 11px !important;
+  font-size: 13px !important;
+}
+.sales-table {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 7px 14px !important;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg,rgba(25,37,61,.96),rgba(17,26,44,.98));
+  box-shadow: var(--shadow);
+}
+.sales-table table { min-width: 720px; }
+.sales-table th { padding: 15px 13px !important; white-space: nowrap; }
+.sales-table td { padding: 14px 13px !important; white-space: nowrap; }
+.sales-table tbody tr:last-child td { border-bottom: 0; }
+.sales-table td button {
+  min-height: 32px;
+  padding: 0 11px !important;
+  margin: 0 5px 0 0 !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  font-weight: 700;
+}
+.sales-table td .edit-btn { background: rgba(139,124,255,.17) !important; color: #c4bbff !important; border: 1px solid rgba(139,124,255,.22) !important; }
+.sales-table td .delete-btn { background: rgba(236,91,120,.12) !important; color: #ff9baa !important; border: 1px solid rgba(236,91,120,.2) !important; }
