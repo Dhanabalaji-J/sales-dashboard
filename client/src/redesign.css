@@ -789,3 +789,30 @@ body, #root { font-family: 'DM Sans', sans-serif !important; }
 .dashboard-page .recent-sales { overflow-x: auto; }
 .dashboard-page .recent-sales table { min-width: 610px; }
 .dashboard-page .recent-sales th { white-space: nowrap; }
+
+
+/* Day 5 — chart/table responsive stacking and reduced motion */
+@media (max-width: 900px) {
+  .dashboard-page .summary-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .dashboard-page .charts-row { grid-template-columns: minmax(0,1fr) !important; }
+  .dashboard-page .page-intro { align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .dashboard-page { gap: 15px; }
+  .dashboard-page .page-intro { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .dashboard-page .summary-grid { grid-template-columns: minmax(0,1fr) !important; gap: 12px !important; }
+  .dashboard-page .summary-card { min-height: 0; padding: 18px !important; }
+  .dashboard-page .chart-card,
+  .dashboard-page .region-card,
+  .dashboard-page .monthly-card,
+  .dashboard-page .recent-sales { padding: 16px !important; }
+  .dashboard-page .recent-sales table { min-width: 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page *, .sales-table *, .edit-modal * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
