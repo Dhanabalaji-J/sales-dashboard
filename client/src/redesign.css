@@ -713,3 +713,79 @@ body, #root { font-family: 'DM Sans', sans-serif !important; }
   .sales-table { padding: 4px 8px !important; }
   .content > .pagination { justify-content: center !important; }
 }
+
+
+/* Day 5 — dashboard overview and chart-card consistency */
+.dashboard-page { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.dashboard-page .page-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 2px;
+}
+.dashboard-page .page-intro-copy { min-width: 0; }
+.dashboard-page .page-eyebrow {
+  margin: 0 0 7px !important;
+  color: #a99dff !important;
+  font-size: 10px !important;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+.dashboard-page .page-intro h1 {
+  margin: 0 0 7px !important;
+  font-size: clamp(24px,2.3vw,31px) !important;
+  line-height: 1.18;
+}
+.dashboard-page .page-intro-copy > p:last-child {
+  margin: 0 !important;
+  color: #98a6c2 !important;
+  font-size: 12px !important;
+}
+.dashboard-page .page-intro-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  color: #b7c5dc;
+  background: rgba(54,214,195,.07);
+  border: 1px solid rgba(54,214,195,.15);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.dashboard-page .page-intro-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #36d6c3;
+  box-shadow: 0 0 0 4px rgba(54,214,195,.1);
+}
+.dashboard-page .summary-grid { margin-top: 0 !important; gap: 16px !important; }
+.dashboard-page .summary-card { min-height: 145px; }
+.dashboard-page .charts-row { margin-top: 0 !important; gap: 16px !important; }
+.dashboard-page .chart-card,
+.dashboard-page .region-card,
+.dashboard-page .monthly-card,
+.dashboard-page .recent-sales {
+  min-width: 0;
+  margin-top: 0 !important;
+  padding: 21px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg,rgba(25,37,61,.96),rgba(17,26,44,.98)) !important;
+  box-shadow: var(--shadow) !important;
+}
+.dashboard-page .chart-card h2,
+.dashboard-page .region-card h2,
+.dashboard-page .monthly-card h2,
+.dashboard-page .recent-sales h2 {
+  margin: 0 0 17px !important;
+  color: #edf2ff !important;
+  font-size: 14px !important;
+  font-weight: 700;
+}
+.dashboard-page .recent-sales { overflow-x: auto; }
+.dashboard-page .recent-sales table { min-width: 610px; }
+.dashboard-page .recent-sales th { white-space: nowrap; }
