@@ -15,34 +15,54 @@ import CategoryRevenueChart from "./CategoryRevenueChart";
 const AnalyticsPage = () => {
   return (
     <div className="analytics-page">
-
-      <h1 className="page-title">Analytics Dashboard</h1>
-
-      {/* Summary Cards */}
-      <SummaryCards />
-        
-        
-        <div className="analytics-section">
-            <TopProducts />
+      <header className="analytics-heading">
+        <div>
+          <p className="analytics-eyebrow">PERFORMANCE OVERVIEW</p>
+          <h1 className="page-title">Analytics Dashboard</h1>
+          <p className="analytics-description">
+            Explore revenue, product performance and sales trends in one place.
+          </p>
         </div>
-        
-        
-        <div className="analytics-section">
-            <CategoryRevenueChart />
+        <span className="analytics-live-label">
+          <span className="analytics-live-dot" />
+          Sales insights
+        </span>
+      </header>
+
+      <section className="analytics-summary" aria-label="Sales summary">
+        <SummaryCards />
+      </section>
+
+      <section className="analytics-section analytics-products-section" aria-label="Top selling products">
+        <TopProducts />
+      </section>
+
+      <section className="analytics-section analytics-revenue-section" aria-label="Revenue by category">
+        <CategoryRevenueChart />
+      </section>
+
+      <section className="analytics-section analytics-breakdown-section" aria-label="Sales breakdown">
+        <div className="analytics-section-heading">
+          <h2>Sales breakdown</h2>
+          <p>Compare performance across categories and regions.</p>
         </div>
+        <div className="charts-row">
+          <CategoryChart />
+          <RegionChart />
+        </div>
+      </section>
 
-      {/* Existing Charts */}
-      <div className="charts-row">
-        <CategoryChart />
-        <RegionChart />
-      </div>
+      <section className="analytics-section analytics-trend-section" aria-label="Monthly sales trend">
+        <div className="analytics-section-heading">
+          <h2>Monthly performance</h2>
+          <p>Track how sales change over time.</p>
+        </div>
+        <MonthlyChart />
+      </section>
 
-      {/* Monthly Trend */}
-      <MonthlyChart />
-
-      {/* Recent Sales */}
-      <RecentSales />
-
+      <section className="analytics-section analytics-recent-section" aria-label="Recent sales activity">
+        <RecentSales />
+      </section>
     </div>
   );
 };
