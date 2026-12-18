@@ -6,6 +6,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import API from "../services/api";
 
 const AuthContext = createContext(null);
 
@@ -15,21 +16,60 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    const storedUser = localStorage.getItem("user");
+    let active = true;
 
-    if (token) setUserToken(token);
+    const validateSavedSession = async () => {
+      const token = localStorage.getItem("token");
 
-    if (storedUser && storedUser !== "undefined" && storedUser !== "null") {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (error) {
-        console.error("Invalid user data in localStorage:", error);
+      if (!token) {
         localStorage.removeItem("user");
+        if (active) {
+          setUserToken(null);
+          setUser(null);
+          setLoading(false);
+        }
+        return;
       }
-    }
 
-    setLoading(false);
+      try {
+        // A stored token is not trusted until the API verifies it.
+        const response = await API.get("/auth/profile");
+
+        if (!active) return;
+
+        const verifiedUser = response.data;
+        if (!verifiedUser?._id || !verifiedUser?.email) {
+          throw new Error("The server returned an invalid user profile.");
+        }
+
+        const userData = {
+          id: verifiedUser._id,
+          name: verifiedUser.name,
+          email: verifiedUser.email,
+          provider: verifiedUser.provider,
+        };
+
+        localStorage.setItem("user", JSON.stringify(userData));
+        setUser(userData);
+        setUserToken(token);
+      } catch (error) {
+        if (!active) return;
+
+        // Expired, invalid, or deleted-account sessions must sign in again.
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setUserToken(null);
+        setUser(null);
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    validateSavedSession();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const login = useCallback((token, userData) => {
@@ -38,6 +78,9 @@ export const AuthProvider = ({ children }) => {
     if (userData) {
       localStorage.setItem("user", JSON.stringify(userData));
       setUser(userData);
+    } else {
+      localStorage.removeItem("user");
+      setUser(null);
     }
 
     setUserToken(token);
