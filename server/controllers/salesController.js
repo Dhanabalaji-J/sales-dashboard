@@ -229,21 +229,43 @@ const deleteSale = async (req, res) => {
 // ==========================
 const getRecentSales = async (req, res) => {
   try {
+    const { days, from, to } = req.query;
+    const filter = { user: req.user.id };
 
-    const recentSales = await Sale.find({
-      user: req.user.id,
-    })
-      .sort({
-        createdAt: -1,
-      })
+    if (from || to) {
+      const start = from ? new Date(`${from}T00:00:00.000Z`) : null;
+      const end = to ? new Date(`${to}T00:00:00.000Z`) : null;
+      if ((start && Number.isNaN(start.getTime())) || (end && Number.isNaN(end.getTime()))) {
+        return res.status(400).json({ message: "Invalid date range. Use YYYY-MM-DD." });
+      }
+      if (start && end && start > end) {
+        return res.status(400).json({ message: "Start date must be on or before end date." });
+      }
+      filter.orderDate = {};
+      if (start) filter.orderDate.$gte = start;
+      if (end) {
+        const exclusiveEnd = new Date(end);
+        exclusiveEnd.setUTCDate(exclusiveEnd.getUTCDate() + 1);
+        filter.orderDate.$lt = exclusiveEnd;
+      }
+    } else if (days && days !== "all") {
+      const parsedDays = Number(days);
+      if (![7, 30, 90].includes(parsedDays)) {
+        return res.status(400).json({ message: "Days must be 7, 30, 90, or all." });
+      }
+      const start = new Date();
+      start.setUTCHours(0, 0, 0, 0);
+      start.setUTCDate(start.getUTCDate() - (parsedDays - 1));
+      filter.orderDate = { $gte: start };
+    }
+
+    const recentSales = await Sale.find(filter)
+      .sort({ orderDate: -1, createdAt: -1 })
       .limit(5);
 
     res.status(200).json(recentSales);
-
   } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
+    res.status(500).json({ message: error.message });
   }
 };
 
