@@ -1,17 +1,59 @@
 const Sale = require("../models/Sale");
 const mongoose = require("mongoose");
 
+// Shared, validated date filter for every dashboard aggregation.
+const getDateMatch = (req) => {
+  const { days, from, to } = req.query;
+  const match = { user: new mongoose.Types.ObjectId(req.user.id) };
+
+  if (from || to) {
+    const start = from ? new Date(`${from}T00:00:00.000Z`) : null;
+    const end = to ? new Date(`${to}T00:00:00.000Z`) : null;
+    if ((start && Number.isNaN(start.getTime())) || (end && Number.isNaN(end.getTime()))) {
+      const error = new Error("Invalid date range. Use YYYY-MM-DD.");
+      error.status = 400;
+      throw error;
+    }
+    if (start && end && start > end) {
+      const error = new Error("Start date must be on or before end date.");
+      error.status = 400;
+      throw error;
+    }
+    match.orderDate = {};
+    if (start) match.orderDate.$gte = start;
+    if (end) {
+      const exclusiveEnd = new Date(end);
+      exclusiveEnd.setUTCDate(exclusiveEnd.getUTCDate() + 1);
+      match.orderDate.$lt = exclusiveEnd;
+    }
+  } else if (days && days !== "all") {
+    const parsedDays = Number(days);
+    if (![7, 30, 90].includes(parsedDays)) {
+      const error = new Error("Days must be 7, 30, 90, or all.");
+      error.status = 400;
+      throw error;
+    }
+    const start = new Date();
+    start.setUTCHours(0, 0, 0, 0);
+    start.setUTCDate(start.getUTCDate() - (parsedDays - 1));
+    match.orderDate = { $gte: start };
+  }
+  return match;
+};
+
+const sendDashboardError = (res, error) => res.status(error.status || 500).json({ message: error.message });
+
 // ==========================
 // Total Revenue
 // ==========================
 const getTotalRevenue = async (req, res) => {
   try {
-    const userId = new mongoose.Types.ObjectId(req.user.id);
+    const match = getDateMatch(req);
 
     const result = await Sale.aggregate([
       {
         $match: {
-          user: userId,
+          ...match,
         },
       },
       {
@@ -58,12 +100,12 @@ const getTotalOrders = async (req, res) => {
 // ==========================
 const getAverageOrderValue = async (req, res) => {
   try {
-    const userId = new mongoose.Types.ObjectId(req.user.id);
+    const match = getDateMatch(req);
 
     const result = await Sale.aggregate([
       {
         $match: {
-          user: userId,
+          ...match,
         },
       },
       {
@@ -99,23 +141,8 @@ const getAverageOrderValue = async (req, res) => {
 // ==========================
 const getDashboardSummary = async (req, res) => {
   try {
-    console.log("Logged in user:", req.user);
-
-    const sales = await Sale.find();
-    console.log("All Sales:", sales);
-
-    const mySales = await Sale.find({
-      user: req.user.id,
-    });
-
-    console.log("My Sales:", mySales);
-
     const result = await Sale.aggregate([
-      {
-        $match: {
-          user: new mongoose.Types.ObjectId(req.user.id),
-        },
-      },
+      { $match: getDateMatch(req) },
       {
         $group: {
           _id: null,
@@ -125,153 +152,16 @@ const getDashboardSummary = async (req, res) => {
       },
     ]);
 
-    console.log("Aggregation:", result);
-
-    res.json({
-      totalRevenue: result[0]?.totalRevenue || 0,
-      totalOrders: result[0]?.totalOrders || 0,
-      averageOrderValue: result.length
-        ? result[0].totalRevenue / result[0].totalOrders
-        : 0,
+    const totalRevenue = result[0]?.totalRevenue || 0;
+    const totalOrders = result[0]?.totalOrders || 0;
+    res.status(200).json({
+      totalRevenue,
+      totalOrders,
+      averageOrderValue: totalOrders ? totalRevenue / totalOrders : 0,
     });
-
-  } catch (err) {
-    console.log(err);
-    res.status(500).json({ message: err.message });
-  }
-};
-
-// ==========================
-// Sales By Category
-// ==========================
-const getSalesByCategory = async (req, res) => {
-  try {
-    const userId = new mongoose.Types.ObjectId(req.user.id);
-
-    const categorySales = await Sale.aggregate([
-      {
-        $match: {
-          user: userId,
-        },
-      },
-      {
-        $group: {
-          _id: "$category",
-          totalSales: {
-            $sum: "$total",
-          },
-          totalOrders: {
-            $sum: 1,
-          },
-        },
-      },
-      {
-        $sort: {
-          totalSales: -1,
-        },
-      },
-    ]);
-
-    res.status(200).json(categorySales);
   } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
+    sendDashboardError(res, error);
   }
 };
 
-// ==========================
-// Sales By Region
-// ==========================
-const getSalesByRegion = async (req, res) => {
-  try {
-    const userId = new mongoose.Types.ObjectId(req.user.id);
-
-    const regionSales = await Sale.aggregate([
-      {
-        $match: {
-          user: userId,
-        },
-      },
-      {
-        $group: {
-          _id: "$region",
-          totalSales: {
-            $sum: "$total",
-          },
-          totalOrders: {
-            $sum: 1,
-          },
-        },
-      },
-      {
-        $sort: {
-          totalSales: -1,
-        },
-      },
-    ]);
-
-    res.status(200).json(regionSales);
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
-};
-
-// ==========================
-// Monthly Sales
-// ==========================
-const getMonthlySales = async (req, res) => {
-  try {
-    const userId = new mongoose.Types.ObjectId(req.user.id);
-
-    const monthlySales = await Sale.aggregate([
-      {
-        $match: {
-          user: userId,
-        },
-      },
-      {
-        $group: {
-          _id: {
-            year: {
-              $year: "$orderDate",
-            },
-            month: {
-              $month: "$orderDate",
-            },
-          },
-          totalSales: {
-            $sum: "$total",
-          },
-          totalOrders: {
-            $sum: 1,
-          },
-        },
-      },
-      {
-        $sort: {
-          "_id.year": 1,
-          "_id.month": 1,
-        },
-      },
-    ]);
-
-    res.status(200).json(monthlySales);
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
-  }
-};
-
-module.exports = {
-  getTotalRevenue,
-  getTotalOrders,
-  getAverageOrderValue,
-  getDashboardSummary,
-  getSalesByCategory,
-  getSalesByRegion,
-  getMonthlySales,
-};
+;
